@@ -1,0 +1,41 @@
+<script>
+  const noBtn = document.getElementById("noBtn");
+
+  function moveNo() {
+    const padding = 20;
+    const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+    const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  // Desktop: move on hover
+  noBtn.addEventListener("mouseover", moveNo);
+
+  // Mobile: move on touch
+  noBtn.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveNo();
+  });
+
+  function yesClicked() {
+    document.getElementById("loveSong").play();
+    document.getElementById("content").innerHTML = `
+      <h1>I knew it, Chitti 😘❤️</h1>
+      <p>You just made my heart your forever home 💕</p>
+    `;
+  }
+
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 400);
+</script>
